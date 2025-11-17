@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2025-11-17T12:33:46.000Z" agent="5.0 (draw.io)" etag="00000000" version="20.4.3" type="device">
+  <diagram id="flowchart-1" name="Flowchart">
+    <mxGraphModel dx="1208" dy="789" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Start -->
+        <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAF7A6;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="260" y="20" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Set defaults -->
+        <mxCell id="set_defaults" value="1) Stel default-variabelen in:\n- aantal_seconden\n- bestandsnaam\n- hostname" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="200" y="90" width="240" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Check args -->
+        <mxCell id="check_args" value="2) Controleer of gebruiker argumenten heeft opgegeven voor:\n- aantal seconden\n- bestandsnaam\nZo ja: vervang defaults" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE" vertex="1" parent="1">
+          <mxGeometry x="160" y="180" width="320" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- File exists decision -->
+        <mxCell id="file_exists" value="3) Bestaat het tekstbestand al?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F8BBD0" vertex="1" parent="1">
+          <mxGeometry x="230" y="280" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- If yes: ask append/overwrite/stop loop -->
+        <mxCell id="ask_action" value="4a) Vraag: aanvullen / overschrijven / stoppen\n(Herhaal tot geldig antwoord)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="260" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Append branch -->
+        <mxCell id="append" value="4a-1) Aanvullen: open bestand in append-mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9" vertex="1" parent="1">
+          <mxGeometry x="20" y="490" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Overwrite branch -->
+        <mxCell id="overwrite" value="4a-2) Overschrijven: maak nieuw bestand met opgegeven naam (klaar om lijnen weg te schrijven)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9" vertex="1" parent="1">
+          <mxGeometry x="280" y="490" width="300" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Stop branch -->
+        <mxCell id="stop_script" value="4a-3) Stop script" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2" vertex="1" parent="1">
+          <mxGeometry x="620" y="490" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- If file does not exist -->
+        <mxCell id="create_new" value="4b) Bestand bestaat niet: maak nieuw bestand en schrijf eerste regels" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9" vertex="1" parent="1">
+          <mxGeometry x="520" y="390" width="300" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Determine stop time -->
+        <mxCell id="determine_stop" value="5) Bepaal stoptijd en zet in variabele" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="260" y="590" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Clear screen and show message -->
+        <mxCell id="clear_and_show" value="6) Maak scherm leeg en toon melding wat er gaat gebeuren" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE" vertex="1" parent="1">
+          <mxGeometry x="240" y="670" width="280" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Loop decision: time left? -->
+        <mxCell id="time_check" value="7) Is huidige tijd &lt; stoptijd?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F8BBD0" vertex="1" parent="1">
+          <mxGeometry x="260" y="760" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Inside loop: check free memory and write -->
+        <mxCell id="check_memory" value="8) Controleer vrij geheugen:\n- Toon op scherm\n- Schrijf weg naar tekstbestand" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="40" y="870" width="300" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Inside loop: show moving thing -->
+        <mxCell id="show_moving" value="9) Toon iets 'bewegend' op het scherm (animatie/voortgang)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="420" y="870" width="300" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- After loop: clear and show file location -->
+        <mxCell id="after_loop" value="10) Maak scherm leeg en toon waar het tekstbestand gevonden kan worden" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE" vertex="1" parent="1">
+          <mxGeometry x="240" y="980" width="320" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Ask to open file -->
+        <mxCell id="ask_open" value="11) Vraag: Wil de gebruiker het bestand openen? (y/n)\n(Herhaal tot y of n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC" vertex="1" parent="1">
+          <mxGeometry x="240" y="1070" width="320" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- If yes open -->
+        <mxCell id="open_file" value="11a) Antwoord 'y': open het bestand" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9" vertex="1" parent="1">
+          <mxGeometry x="40" y="1180" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- If no show message -->
+        <mxCell id="dont_open" value="11b) Antwoord 'n': toon passende melding" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2" vertex="1" parent="1">
+          <mxGeometry x="420" y="1180" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="end" value="12) Script klaar: toon stoptijd" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAF7A6;strokeColor=#000000" vertex="1" parent="1">
+          <mxGeometry x="260" y="1280" width="180" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges connecting the flow -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="start" target="set_defaults" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="set_defaults" target="check_args" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="check_args" target="file_exists" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- file_exists -> ask_action (Yes) -->
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;" edge="1" source="file_exists" target="ask_action" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="340" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- file_exists -> create_new (No) -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="file_exists" target="create_new" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- ask_action -> append/overwrite/stop -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="ask_action" target="append" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="ask_action" target="overwrite" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="ask_action" target="stop_script" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- append/overwrite/create_new -> determine_stop -->
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="append" target="determine_stop" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="overwrite" target="determine_stop" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="create_new" target="determine_stop" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- stop_script -> end (immediate stop) -->
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="stop_script" target="end" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- determine_stop -> clear_and_show -->
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="determine_stop" target="clear_and_show" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- clear_and_show -> time_check -->
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="clear_and_show" target="time_check" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- time_check true -> check_memory -->
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="time_check" target="check_memory" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="820" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- check_memory -> show_moving -->
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="check_memory" target="show_moving" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- show_moving -> time_check (loop back) -->
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="show_moving" target="time_check" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- time_check false -> after_loop -->
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="time_check" target="after_loop" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- after_loop -> ask_open -->
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="after_loop" target="ask_open" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- ask_open -> open_file (y) -->
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="ask_open" target="open_file" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- ask_open -> dont_open (n) -->
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="ask_open" target="dont_open" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- open_file -> end -->
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="open_file" target="end" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- dont_open -> end -->
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" source="dont_open" target="end" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
